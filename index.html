@@ -20,8 +20,9 @@
       --linen: #F8F7F3;
       --sand: #F2EFE9;
       --bronze: #8E6B4B;
-      --charcoal: #2A2B29;
-      --muted: #686862;
+      --charcoal: #171717;
+      --ink: #171717;
+      --muted: #171717;
       --line: #DFDBD3;
       --paper: #FFFEFB;
       --soft-white: #FCFBF8;
@@ -31,12 +32,12 @@
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: 100px; }
-    body { margin: 0; background: var(--linen); color: var(--charcoal); font: 400 16px/1.68 var(--sans); -webkit-font-smoothing: antialiased; }
-    a { color: inherit; text-decoration: none; }
+    body { margin: 0; background: var(--linen); color: var(--ink); font: 400 16px/1.68 var(--sans); -webkit-font-smoothing: antialiased; }
+    a { color: var(--ink); text-decoration: none; }
     button, input { font: inherit; }
     button { cursor: pointer; }
     img { max-width: 100%; display: block; }
-    ::selection { background: #e8ddcf; color: var(--charcoal); }
+    ::selection { background: #e8ddcf; color: var(--ink); }
     :focus-visible { outline: 2px solid var(--bronze); outline-offset: 4px; }
     .wrap { width: min(var(--width), calc(100% - 72px)); margin-inline: auto; }
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
@@ -47,77 +48,76 @@
     .site-header { position: sticky; top: 0; z-index: 50; border-bottom: 1px solid var(--line); background: rgba(248,247,243,.96); backdrop-filter: blur(14px); }
     .header-row { min-height: 80px; display: flex; justify-content: space-between; align-items: center; gap: 28px; }
     .brand { display: inline-flex; gap: 13px; align-items: center; font-weight: 600; letter-spacing: -.025em; white-space: nowrap; }
-    .monogram { width: 42px; height: 42px; border: 1px solid #c8b9a7; display: inline-grid; place-items: center; color: var(--bronze); font: 500 23px/1 var(--serif); letter-spacing: -.085em; padding-right: 2px; }
-    .monogram span { color: var(--charcoal); }
     .site-nav { display: flex; align-items: center; gap: 28px; }
-    .site-nav a { font-size: 12px; font-weight: 600; color: #53534e; transition: color .2s ease; }
-    .site-nav a:hover, .text-link:hover, .writing-row:hover .writing-title { color: var(--bronze); }
-    .site-nav .cv-link { padding: 9px 13px; border: 1px solid #ccbca9; color: var(--bronze); }
-    .menu-button { display: none; align-items: center; justify-content: center; width: 43px; height: 43px; background: transparent; border: 1px solid var(--line); color: var(--charcoal); }
+    .site-nav a { font-size: 12px; font-weight: 600; color: var(--ink); transition: color .2s ease; }
+    .site-nav a:hover, .text-link:hover, .writing-row:hover .writing-title { color: var(--ink); }
+    .site-nav .cv-link { padding: 9px 13px; border: 1px solid #ccbca9; color: var(--ink); }
+    .menu-button { display: none; align-items: center; justify-content: center; width: 43px; height: 43px; background: transparent; border: 1px solid var(--line); color: var(--ink); }
     .menu-button svg { width: 21px; height: 21px; }
     .mobile-nav { display: none; }
 
     /* Editorial hero */
     .hero { border-bottom: 1px solid var(--line); background: radial-gradient(circle at 87% 32%, rgba(232,221,205,.27), transparent 33%); }
     .hero-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(270px, .65fr); gap: clamp(32px, 5vw, 94px); align-items: center; padding-block: clamp(85px, 11vw, 146px) clamp(78px, 9vw, 125px); }
-    .eyebrow { margin: 0 0 26px; color: var(--bronze); text-transform: uppercase; font-size: 10px; font-weight: 700; letter-spacing: .18em; line-height: 1.5; }
+    .eyebrow { margin: 0 0 26px; color: var(--ink); text-transform: uppercase; font-size: 10px; font-weight: 700; letter-spacing: .18em; line-height: 1.5; }
     .eyebrow .bar { display: inline-block; width: 20px; height: 1px; vertical-align: middle; background: var(--bronze); margin: 0 13px 3px 0; }
-    .hero h1 { margin: 0 0 15px; font: 400 clamp(76px, 9.4vw, 132px)/.88 var(--serif); letter-spacing: -.071em; }
-    .hero h1 .surname { color: var(--bronze); }
-    .hero h1 .dot { color: var(--bronze); }
+    .hero .eyebrow { font-size: 13px; letter-spacing: .11em; font-weight: 700; max-width: 650px; line-height: 1.85; }
+    .hero h1 { margin: 0 0 15px; font: 400 clamp(64px, 7.15vw, 100px)/.95 var(--serif); letter-spacing: -.063em; }
+    .hero h1 .surname { color: var(--ink); }
+    .hero h1 .dot { color: var(--ink); }
     .hero-positioning { max-width: 750px; font: 400 clamp(28px, 3.2vw, 43px)/1.14 var(--serif); letter-spacing: -.035em; margin: 32px 0 20px; }
-    .hero-positioning em { font-weight: 400; color: var(--bronze); }
-    .hero-intro { max-width: 660px; font-size: 15px; line-height: 1.85; color: #555651; margin: 0 0 30px; }
+    .hero-positioning em { font-weight: 400; color: var(--ink); }
+    .hero-intro { max-width: 660px; font-size: 15px; line-height: 1.85; color: var(--ink); margin: 0 0 30px; }
     .hero-actions { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
-    .primary-link { display: inline-flex; align-items: center; gap: 24px; padding: 12px 18px; background: var(--bronze); border: 1px solid var(--bronze); color: white; font-weight: 600; font-size: 12px; transition: background .2s, transform .2s; }
-    .primary-link:hover { background: #72543a; transform: translateY(-2px); }
+    .primary-link { display: inline-flex; align-items: center; gap: 24px; padding: 12px 18px; background: #e6ddcf; border: 1px solid #bbb1a2; color: var(--ink); font-weight: 600; font-size: 12px; transition: background .2s, transform .2s; }
+    .primary-link:hover { background: #d9cebe; transform: translateY(-2px); }
     .secondary-link { display: inline-flex; align-items: center; gap: 14px; font-size: 12px; font-weight: 600; border-bottom: 1px solid var(--bronze); padding-bottom: 5px; }
-    .secondary-link:hover { color: var(--bronze); }
-    .hero-footnote { margin: 32px 0 0; color: var(--muted); font-size: 11px; letter-spacing: .025em; }
+    .secondary-link:hover { color: var(--ink); }
+    .hero-footnote { margin: 32px 0 0; color: var(--ink); font-size: 11px; letter-spacing: .025em; }
     .aside-note { padding: 26px 27px 25px; background: var(--sand); border: 1px solid #e4ded4; position: relative; }
     .aside-note:before { content: ''; position: absolute; height: 3px; width: 72px; background: var(--bronze); top: -1px; left: 27px; }
-    .aside-top { display: flex; justify-content: space-between; margin-bottom: 42px; color: var(--bronze); font-size: 10px; letter-spacing: .17em; font-weight: 700; }
+    .aside-top { display: flex; justify-content: space-between; margin-bottom: 42px; color: var(--ink); font-size: 10px; letter-spacing: .17em; font-weight: 700; }
     .aside-note blockquote { margin: 0; font: 400 clamp(24px, 2.2vw, 33px)/1.2 var(--serif); letter-spacing: -.025em; }
     .aside-rule { height: 1px; background: #d7cfc3; margin: 35px 0 23px; }
-    .aside-label { font-size: 10px; font-weight: 700; color: var(--bronze); letter-spacing: .15em; margin: 0 0 10px; text-transform: uppercase; }
-    .aside-meta { font-size: 12px; line-height: 1.8; margin: 0; color: #595852; }
+    .aside-label { font-size: 10px; font-weight: 700; color: var(--ink); letter-spacing: .15em; margin: 0 0 10px; text-transform: uppercase; }
+    .aside-meta { font-size: 12px; line-height: 1.8; margin: 0; color: var(--ink); }
     .metric-band { border-bottom: 1px solid var(--line); background: #f5f2ec; }
     .metric-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
     .metric { padding: 26px 20px 25px; border-right: 1px solid #e2ddd4; }
     .metric:first-child { padding-left: 0; }
     .metric:last-child { border-right: 0; }
     .metric strong { display: block; font: 500 31px/1.2 var(--serif); letter-spacing: -.03em; }
-    .metric span { display: block; color: var(--muted); font-size: 11px; line-height: 1.5; margin-top: 5px; }
+    .metric span { display: block; color: var(--ink); font-size: 11px; line-height: 1.5; margin-top: 5px; }
 
     /* General sections */
     .section { padding-block: 112px; border-bottom: 1px solid var(--line); }
     .section-head { display: flex; justify-content: space-between; align-items: end; gap: 36px; margin-bottom: 38px; }
     .section-head .eyebrow { margin-bottom: 14px; }
     h2 { font: 400 clamp(48px, 5.8vw, 73px)/1 var(--serif); letter-spacing: -.052em; margin: 0; }
-    h2 em { color: var(--bronze); font-weight: 400; }
-    .section-head > p { max-width: 385px; font-size: 13px; color: var(--muted); line-height: 1.8; margin: 0 0 6px; }
+    h2 em { color: var(--ink); font-weight: 400; }
+    .section-head > p { max-width: 385px; font-size: 13px; color: var(--ink); line-height: 1.8; margin: 0 0 6px; }
     h3 { margin: 0; }
-    .text-link { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 700; color: var(--charcoal); border-bottom: 1px solid var(--bronze); padding-bottom: 4px; transition: color .2s ease; }
-    .text-link span { color: var(--bronze); }
+    .text-link { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 700; color: var(--ink); border-bottom: 1px solid var(--bronze); padding-bottom: 4px; transition: color .2s ease; }
+    .text-link span { color: var(--ink); }
 
     /* About */
     .about-grid { display: grid; grid-template-columns: minmax(260px,.78fr) minmax(0,1.22fr); gap: clamp(42px, 8vw, 125px); }
     .about-grid .eyebrow { margin-bottom: 15px; }
-    .about-prose { color: #4e504b; font-size: 15px; line-height: 1.96; }
+    .about-prose { color: var(--ink); font-size: 15px; line-height: 1.96; }
     .about-prose p { margin: 0 0 20px; }
-    .about-prose p:first-child { color: var(--charcoal); font-size: 17px; line-height: 1.82; }
-    .institution-note { border-left: 2px solid #c0a98e; padding: 0 0 0 19px; margin: 26px 0 0; color: var(--muted); font-size: 12px; line-height: 1.75; }
+    .about-prose p:first-child { color: var(--ink); font-size: 17px; line-height: 1.82; }
+    .institution-note { border-left: 2px solid #c0a98e; padding: 0 0 0 19px; margin: 26px 0 0; color: var(--ink); font-size: 12px; line-height: 1.75; }
 
     /* Focus */
     .focus-section { background: var(--soft-white); }
     .focus-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 15px; }
-    .focus-card { text-align: left; background: var(--linen); border: 1px solid var(--line); padding: 29px 31px 28px; min-height: 255px; transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease; color: inherit; width: 100%; }
+    .focus-card { text-align: left; background: var(--linen); border: 1px solid var(--line); padding: 29px 31px 28px; min-height: 255px; transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease; color: var(--ink); width: 100%; }
     .focus-card:hover { border-color: #b8a28b; transform: translateY(-3px); box-shadow: 0 9px 22px rgba(62,50,35,.045); }
-    .focus-card .card-no { color: var(--bronze); display: block; font-size: 11px; font-weight: 600; letter-spacing: .06em; margin-bottom: 29px; }
+    .focus-card .card-no { color: var(--ink); display: block; font-size: 11px; font-weight: 600; letter-spacing: .06em; margin-bottom: 29px; }
     .focus-card h3 { font: 400 clamp(28px, 2.9vw, 37px)/1.08 var(--serif); letter-spacing: -.035em; margin-bottom: 11px; }
-    .focus-card h3 em { color: var(--bronze); }
-    .focus-card p { font-size: 12px; line-height: 1.85; margin: 0 0 23px; color: var(--muted); max-width: 490px; }
-    .focus-card .card-more { color: var(--bronze); font-size: 11px; font-weight: 700; }
+    .focus-card h3 em { color: var(--ink); }
+    .focus-card p { font-size: 12px; line-height: 1.85; margin: 0 0 23px; color: var(--ink); max-width: 490px; }
+    .focus-card .card-more { color: var(--ink); font-size: 11px; font-weight: 700; }
     .focus-card.wide { grid-column: span 2; min-height: 205px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; }
     .focus-card.wide .card-no { grid-column: 1/-1; margin-bottom: 14px; }
     .focus-card.wide h3 { margin-bottom: 0; }
@@ -126,92 +126,94 @@
 
     /* Programme leadership */
     .programme-section { background: var(--sand); }
-    .programme-intro { max-width: 740px; font-size: 15px; line-height: 1.95; margin: 21px 0 35px; color: #51514c; }
+    .programme-intro { max-width: 740px; font-size: 15px; line-height: 1.95; margin: 21px 0 35px; color: var(--ink); }
     .programme-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
     .programme-item { padding: 24px 0 9px; border-top: 1px solid #cbbfae; }
-    .programme-item .index { font-size: 11px; font-weight: 700; color: var(--bronze); }
+    .programme-item .index { font-size: 11px; font-weight: 700; color: var(--ink); }
     .programme-item h3 { margin: 18px 0 12px; font: 400 30px/1.13 var(--serif); letter-spacing: -.03em; }
-    .programme-item p { color: #5f605b; font-size: 12px; line-height: 1.9; margin: 0; }
-    .programme-note { font: italic 400 clamp(24px,2.7vw,34px)/1.32 var(--serif); color: #524e47; border-top: 1px solid #d4c9b9; padding-top: 28px; margin: 45px 0 0; max-width: 900px; }
+    .programme-item p { color: var(--ink); font-size: 12px; line-height: 1.9; margin: 0; }
+    .programme-note { font: italic 400 clamp(24px,2.7vw,34px)/1.32 var(--serif); color: var(--ink); border-top: 1px solid #d4c9b9; padding-top: 28px; margin: 45px 0 0; max-width: 900px; }
 
     /* Work */
     .featured-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
     .featured-card { padding: 33px 34px; background: var(--paper); border: 1px solid var(--line); display: flex; flex-direction: column; min-height: 335px; }
     .featured-card:nth-child(1) { background: #eeeae2; }
-    .project-kicker { display: flex; justify-content: space-between; gap: 15px; text-transform: uppercase; font-weight: 700; font-size: 10px; letter-spacing: .09em; color: var(--bronze); }
+    .featured-card:nth-child(5) { grid-column: 1/-1; min-height: 270px; background: #f2efe9; }
+    .project-kicker { display: flex; justify-content: space-between; gap: 15px; text-transform: uppercase; font-weight: 700; font-size: 10px; letter-spacing: .09em; color: var(--ink); }
     .featured-card h3 { font: 400 clamp(30px,3vw,41px)/1.08 var(--serif); letter-spacing: -.035em; margin: 35px 0 14px; }
-    .featured-card h3 em { color: var(--bronze); }
-    .featured-card p { margin: 0 0 27px; color: #5d5f59; line-height: 1.82; font-size: 12px; }
+    .featured-card h3 em { color: var(--ink); }
+    .featured-card p { margin: 0 0 27px; color: var(--ink); line-height: 1.82; font-size: 12px; }
+    .project-footnote { display: block; margin-top: auto; padding-top: 19px; border-top: 1px solid var(--line); font-size: 11px; font-weight: 600; letter-spacing: .025em; }
     .featured-card .text-link { align-self: flex-start; margin-top: auto; }
     .project-browser { border: 1px solid var(--line); margin-top: 19px; background: var(--soft-white); }
     .project-browser summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; cursor: pointer; padding: 23px 27px; list-style: none; }
     .project-browser summary::-webkit-details-marker { display: none; }
     .project-browser summary strong { display: block; font: 500 24px/1.2 var(--serif); }
-    .project-browser summary small { display: block; margin-top: 6px; color: var(--muted); font-size: 11px; }
-    .project-browser .toggle-sign { width: 32px; height: 32px; border: 1px solid #d9cdbf; color: var(--bronze); display: grid; place-items: center; font-size: 19px; line-height: 1; flex-shrink: 0; }
+    .project-browser summary small { display: block; margin-top: 6px; color: var(--ink); font-size: 11px; }
+    .project-browser .toggle-sign { width: 32px; height: 32px; border: 1px solid #d9cdbf; color: var(--ink); display: grid; place-items: center; font-size: 19px; line-height: 1; flex-shrink: 0; }
     .project-browser[open] .toggle-sign { transform: rotate(45deg); }
     .browser-body { padding: 26px 27px 30px; border-top: 1px solid var(--line); }
     .filters { display: flex; flex-wrap: wrap; gap: 8px; }
-    .filter { border: 1px solid #d6d1c7; background: transparent; color: #5c5b56; padding: 7px 11px; font-size: 11px; }
-    .filter:hover, .filter.active { border-color: var(--bronze); color: var(--bronze); background: #f4efe7; }
+    .filter { border: 1px solid #d6d1c7; background: transparent; color: var(--ink); padding: 7px 11px; font-size: 11px; }
+    .filter:hover, .filter.active { border-color: var(--bronze); color: var(--ink); background: #f4efe7; }
     .browser-tools { display: flex; justify-content: space-between; gap: 18px; align-items: center; margin: 22px 0 16px; }
     .browser-tools input { border: 1px solid #d4cec2; padding: 10px 12px; min-width: min(100%,355px); background: #fff; border-radius: 0; outline-offset: 1px; font-size: 12px; }
-    .result-count { color: var(--muted); font-size: 11px; }
+    .result-count { color: var(--ink); font-size: 11px; }
     .project-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
     .project-card { background: var(--linen); border: 1px solid var(--line); padding: 23px; }
-    .project-card .project-category { color: var(--bronze); text-transform: uppercase; font-size: 9px; letter-spacing: .08em; font-weight: 700; }
+    .project-card .project-category { color: var(--ink); text-transform: uppercase; font-size: 9px; letter-spacing: .08em; font-weight: 700; }
     .project-card h3 { font: 500 25px/1.13 var(--serif); margin: 13px 0 8px; letter-spacing: -.025em; }
-    .project-card p { margin: 0 0 14px; font-size: 11px; line-height: 1.85; color: var(--muted); }
-    .project-card .project-meta { font-size: 10px; font-weight: 600; color: #74726e; margin-bottom: 13px; }
+    .project-card p { margin: 0 0 14px; font-size: 11px; line-height: 1.85; color: var(--ink); }
+    .project-card .project-meta { font-size: 10px; font-weight: 600; color: var(--ink); margin-bottom: 13px; }
     .project-card .text-link { font-size: 11px; }
-    .no-results { grid-column: 1/-1; padding: 25px; border: 1px dashed var(--line); font-size: 13px; color: var(--muted); }
+    .no-results { grid-column: 1/-1; padding: 25px; border: 1px dashed var(--line); font-size: 13px; color: var(--ink); }
 
     /* Writing */
     .writing-section { background: var(--soft-white); }
     .writing-list { border-top: 1px solid var(--line); }
     .writing-row { display: grid; grid-template-columns: 50px 1fr 28px; align-items: center; gap: 20px; padding: 22px 4px; border-bottom: 1px solid var(--line); }
-    .writing-no { color: var(--bronze); font-size: 11px; }
+    .writing-no { color: var(--ink); font-size: 11px; }
     .writing-body { display: grid; gap: 5px; }
-    .writing-source { color: var(--bronze); font-size: 10px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+    .writing-source { color: var(--ink); font-size: 10px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
     .writing-title { font: 400 clamp(23px,2.4vw,30px)/1.16 var(--serif); letter-spacing: -.025em; transition: color .2s; }
-    .writing-description { color: var(--muted); font-size: 12px; }
-    .writing-arrow { color: var(--bronze); font-size: 23px; }
-    .writing-after { margin: 24px 0 0; color: var(--muted); font-size: 12px; line-height: 1.9; max-width: 770px; }
+    .writing-description { color: var(--ink); font-size: 12px; }
+    .writing-arrow { color: var(--ink); font-size: 23px; }
+    .writing-after { margin: 24px 0 0; color: var(--ink); font-size: 12px; line-height: 1.9; max-width: 770px; }
 
     /* Experience + education */
     .timeline { border-top: 1px solid var(--line); }
     .timeline-row { display: grid; grid-template-columns: 165px 1fr 190px; gap: 24px; align-items: start; padding: 19px 0; border-bottom: 1px solid var(--line); }
-    .timeline-years { color: var(--bronze); font-size: 12px; font-weight: 600; }
+    .timeline-years { color: var(--ink); font-size: 12px; font-weight: 600; }
     .timeline-row h3 { font: 500 26px/1.12 var(--serif); letter-spacing: -.025em; }
-    .timeline-row p { color: var(--muted); font-size: 12px; line-height: 1.65; margin: 6px 0 0; }
-    .timeline-type { justify-self: end; text-align: right; color: #777570; font-size: 9px; line-height: 1.5; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .timeline-row p { color: var(--ink); font-size: 12px; line-height: 1.65; margin: 6px 0 0; }
+    .timeline-type { justify-self: end; text-align: right; color: var(--ink); font-size: 9px; line-height: 1.5; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
     .education-box { display: grid; grid-template-columns: .7fr 1.3fr; gap: 55px; background: var(--sand); padding: 29px 32px; margin-top: 30px; }
     .education-box h3 { font: 400 34px/1 var(--serif); letter-spacing: -.035em; }
     .education-list { display: grid; gap: 16px; }
     .education-row { display: grid; grid-template-columns: 1fr auto; gap: 8px 20px; border-bottom: 1px solid #ded6cb; padding-bottom: 12px; }
     .education-row:last-child { border: 0; padding-bottom: 0; }
     .education-row strong { font-size: 12px; font-weight: 600; }
-    .education-row small { font-size: 10px; color: var(--bronze); white-space: nowrap; }
-    .education-row span { grid-column: 1 / -1; color: var(--muted); font-size: 11px; }
+    .education-row small { font-size: 10px; color: var(--ink); white-space: nowrap; }
+    .education-row span { grid-column: 1 / -1; color: var(--ink); font-size: 11px; }
 
     /* Contact and footer */
     .contact-section { background: var(--sand); }
     .contact-grid { display: grid; grid-template-columns: 1.3fr .7fr; gap: 80px; }
     .contact-grid h2 { margin: 0 0 21px; }
-    .contact-grid p:not(.eyebrow) { max-width: 600px; font-size: 14px; color: #5d5d57; line-height: 1.9; margin: 0 0 27px; }
+    .contact-grid p:not(.eyebrow) { max-width: 600px; font-size: 14px; color: var(--ink); line-height: 1.9; margin: 0 0 27px; }
     .contact-links { display: flex; flex-direction: column; align-items: start; justify-content: center; gap: 13px; border-left: 1px solid #d5ccbf; padding-left: 48px; }
-    .contact-links small { font-size: 10px; font-weight: 700; color: var(--bronze); letter-spacing: .13em; margin-bottom: 7px; }
+    .contact-links small { font-size: 10px; font-weight: 700; color: var(--ink); letter-spacing: .13em; margin-bottom: 7px; }
     .contact-links a { font-size: 13px; border-bottom: 1px solid transparent; overflow-wrap: anywhere; }
-    .contact-links a:hover { color: var(--bronze); border-color: var(--bronze); }
+    .contact-links a:hover { color: var(--ink); border-color: var(--bronze); }
     .site-footer { padding: 22px 0; background: var(--linen); }
-    .footer-inner { display: flex; justify-content: space-between; gap: 20px; align-items: center; font-size: 10px; color: #78776f; }
-    .footer-inner a:hover { color: var(--bronze); }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; align-items: center; font-size: 10px; color: var(--ink); }
+    .footer-inner a:hover { color: var(--ink); }
 
     @media (max-width: 1000px) {
       .site-nav { gap: 17px; }
       .site-nav a { font-size: 11px; }
       .hero-grid { grid-template-columns: minmax(0,1.3fr) minmax(240px,.7fr); gap: 32px; }
-      .hero h1 { font-size: clamp(66px, 8vw, 108px); }
+      .hero h1 { font-size: clamp(64px, 7.3vw, 92px); }
       .timeline-row { grid-template-columns: 138px 1fr 135px; }
     }
     @media (max-width: 780px) {
@@ -222,7 +224,7 @@
       .mobile-nav:not([hidden]) { display: flex; flex-direction: column; background: var(--linen); border-top: 1px solid var(--line); padding: 8px 20px 20px; }
       .mobile-nav a { padding: 12px 0; font-size: 13px; border-bottom: 1px solid var(--line); }
       .hero-grid { grid-template-columns: 1fr; padding-block: 74px 80px; }
-      .hero h1 { font-size: clamp(73px, 13vw, 107px); }
+      .hero h1 { font-size: clamp(62px, 11.6vw, 87px); }
       .hero-positioning { margin-top: 27px; }
       .aside-note { max-width: 620px; }
       .aside-top { margin-bottom: 21px; }
@@ -243,10 +245,11 @@
       .contact-links { border-left: none; padding: 0; }
     }
     @media (max-width: 560px) {
-      .hero h1 { font-size: clamp(65px, 16.5vw, 88px); }
+      .hero h1 { font-size: clamp(57px, 14.3vw, 75px); }
       .hero-intro, .about-prose { font-size: 14px; }
       .hero-positioning { font-size: 30px; }
-      .eyebrow { font-size: 9px; letter-spacing: .13em; }
+      .eyebrow { font-size: 10px; letter-spacing: .10em; }
+      .hero .eyebrow { font-size: 11px; letter-spacing: .055em; line-height: 1.65; }
       .metric strong { font-size: 28px; }
       .metric { padding: 21px 12px; }
       .focus-grid, .featured-grid, .project-grid { grid-template-columns: 1fr; }
@@ -254,6 +257,7 @@
       .focus-card.wide { grid-column: auto; display: block; }
       .focus-card.wide h3 { margin-bottom: 14px; }
       .featured-card { min-height: 310px; padding: 27px; }
+      .featured-card:nth-child(5) { grid-column: auto; min-height: 310px; }
       .browser-body { padding: 18px; }
       .browser-tools { align-items: start; flex-direction: column; }
       .browser-tools input { width: 100%; }
@@ -272,7 +276,6 @@
   <header class="site-header" id="top">
     <div class="wrap header-row">
       <a class="brand" href="#top" aria-label="Kumar Rajesh, home">
-        <span class="monogram" aria-hidden="true">KR<span>.</span></span>
         <span>Kumar Rajesh</span>
       </a>
       <nav class="site-nav" aria-label="Main navigation">
@@ -297,10 +300,10 @@
     <section class="hero" aria-labelledby="heroTitle">
       <div class="wrap hero-grid">
         <div>
-          <p class="eyebrow"><span class="bar" aria-hidden="true"></span>Development economics <span aria-hidden="true">/</span> Public policy <span aria-hidden="true">/</span> Programme Management</p>
+          <p class="eyebrow"><span class="bar" aria-hidden="true"></span>Development economics <span aria-hidden="true">/</span> Public policy <span aria-hidden="true">/</span> Programme leadership</p>
           <h1 id="heroTitle">Kumar <span class="surname">Rajesh</span><span class="dot">.</span></h1>
           <p class="hero-positioning">Research, government advisory<br>and <em>programme leadership.</em></p>
-          <p class="hero-intro">I work on labour markets and employment, poverty and human development, gender and inclusion, and the capacity of public institutions to deliver. My work combines policy analysis with government relations, programme management, partnerships and public writing.</p>
+          <p class="hero-intro">I work on India's development challenges: labour markets and employment, poverty and inequality, gender and inclusion, and the capacity of public institutions to deliver. My work combines policy analysis with government relations, programme management, partnerships and public writing.</p>
           <div class="hero-actions">
             <a href="#work" class="primary-link">Explore my work <span aria-hidden="true">↗</span></a>
             <a href="#writing" class="secondary-link">Read my writing <span aria-hidden="true">↗</span></a>
@@ -331,9 +334,9 @@
         <div><p class="eyebrow">01 / About</p><h2 id="aboutTitle">A decade <em>in public policy.</em></h2></div>
         <div class="about-prose">
           <p>My journey in public policy began with the LAMP Fellowship in 2015. Since then, I have worked with almost every major type of institution involved in shaping India's public decisions: legislatures, central and state governments, the UN system, bilateral development agencies, civil society, research institutions, universities and private-sector partners.</p>
-          <p>My work has ranged from parliamentary and legislative research to policy advice within government, national poverty assessments, employment strategy, programme management and international development cooperation. At UNDP and GIZ, I have worked across evidence, partnerships and institutional programmes.</p>
+          <p>My work has ranged from parliamentary and legislative research to policy advice within government, national poverty assessments, employment strategy, programme management and international development cooperation. At UNDP and GIZ, I have worked across evidence, partnerships and institutional programmes. I have also contributed to an LSE policy capstone for UNESCO on inequalities in AI-enabled education, drawing comparisons across India, Israel and Rwanda.</p>
           <p>Working inside government was particularly instructive. I prepared official file notings and policy proposals, worked through administrative procedures and saw how decisions moved between departments and levels of authority. In the legislature, I supported committees scrutinising public expenditure and government performance. These experiences taught me that the quality of public policy depends not only on the evidence behind it, but also on the institutions, incentives and administrative processes through which decisions are made.</p>
-          <p>Labour markets, employment, inequality, gender and leaving no one behind run through this work. I co-authored Uttarakhand's Employment Generation Strategy, contributed to India's National Multidimensional Poverty Index, and led citizen-generated SDG monitoring across ten states. Alongside research, I have worked on funding proposals, programme budgets, results frameworks, government engagement, team coordination and mentoring.</p>
+          <p>Labour markets, employment, inequality, gender and leaving no one behind run through this work. I co-authored Uttarakhand's Employment Generation Strategy, analysed employment and women's labour-force participation for the state Economic Survey, contributed to India's National Multidimensional Poverty Index, and helped draft policies on women, monitoring and evaluation, and institutional reform. I also led citizen-generated SDG monitoring across ten states. Alongside research, I have managed a $130,000 donor-supported research grant and worked on funding proposals, programme budgets, results frameworks, government engagement, team coordination and mentoring.</p>
           <p>My academic training is in economics, development and labour studies, and public policy: from Banaras Hindu University and Jawaharlal Nehru University to the London School of Economics, where I completed the Master of Public Policy with Distinction as a Chevening Scholar.</p>
           <div class="institution-note">My approach draws on three things that are too often kept separate: economic analysis, an understanding of political and administrative institutions, and the practical management of public programmes.</div>
         </div>
@@ -349,7 +352,7 @@
         <div class="focus-grid">
           <button type="button" class="focus-card" data-focus="Labour markets & employment" aria-label="Show work on labour markets and employment">
             <span class="card-no">01</span><h3>Labour markets <em>&amp; employment</em></h3>
-            <p>Employment generation, labour-market diagnostics, skills, youth aspirations, informality and women's participation in work. My work includes Uttarakhand's Employment Generation Strategy and public analysis of women's employment.</p>
+            <p>Employment strategy, PLFS and other labour-market indicators (LFPR, WPR, unemployment and NEET), scheme assessment, youth aspirations and women's workforce participation. My work includes Uttarakhand's Employment Generation Strategy and labour-market chapters for its Economic Survey.</p>
             <span class="card-more">Related work ↗</span>
           </button>
           <button type="button" class="focus-card" data-focus="Poverty & human development" aria-label="Show work on poverty and human development">
@@ -359,17 +362,22 @@
           </button>
           <button type="button" class="focus-card" data-focus="Gender & inclusion" aria-label="Show work on gender and inclusion">
             <span class="card-no">03</span><h3>Gender <em>&amp; leaving no one behind</em></h3>
-            <p>Women's economic participation, care, nutrition, social exclusion and inequalities affecting historically disadvantaged groups. I bring together public statistics, field research and community perspectives.</p>
+            <p>Women's economic participation, unpaid care, nutrition, social exclusion and inequalities affecting historically disadvantaged groups. I contributed to Uttarakhand's Women's Policy, national work on women-led development, and community-generated SDG monitoring.</p>
             <span class="card-more">Related work ↗</span>
           </button>
           <button type="button" class="focus-card" data-focus="Governance & institutions" aria-label="Show work on governance and institutions">
             <span class="card-no">04</span><h3>Government <em>&amp; public institutions</em></h3>
-            <p>Public management, policy formulation, legislative scrutiny, interdepartmental coordination and state capacity. I have advised government departments and worked with legislative committees on policy and expenditure.</p>
+            <p>Public management, official policy processes, government scheme rationalisation, interdepartmental coordination and state capacity. In Uttarakhand, I worked on SETU Aayog, departmental roadmaps and policy toolkits; in Delhi, I supported legislative committees reviewing policy and public expenditure.</p>
             <span class="card-more">Related work ↗</span>
           </button>
           <button type="button" class="focus-card wide" data-focus="Programmes & partnerships" aria-label="Show work on programmes and partnerships">
             <span class="card-no">05</span><h3>Programmes, funding <em>&amp; partnerships</em></h3>
             <p>Planning and managing donor-supported work, contributing to resource mobilisation, working with government counterparts, building institutional partnerships, leading teams and supporting emerging professionals.</p>
+            <span class="card-more">Related work ↗</span>
+          </button>
+          <button type="button" class="focus-card wide" data-focus="AI & innovation" aria-label="Show work on AI, education and innovation">
+            <span class="card-no">06</span><h3>AI, education <em>&amp; innovation</em></h3>
+            <p>AI in education, access and inequality, and university–industry collaboration. An LSE capstone developed for UNESCO compared policy approaches in India, Israel and Rwanda; my current GIZ work supports AI innovation partnerships across three countries.</p>
             <span class="card-more">Related work ↗</span>
           </button>
         </div>
@@ -382,8 +390,8 @@
         <h2 id="programmeTitle">Beyond <em>the research.</em></h2>
         <p class="programme-intro">Sound analysis matters, but research and policy programmes also depend on financing, relationships, people and delivery. I have been responsible for these practical parts of the work as well.</p>
         <div class="programme-grid">
-          <article class="programme-item"><span class="index">01 / RESOURCES</span><h3>Funding and programme design</h3><p>Developed programme proposals and results frameworks, contributed to resource mobilisation, and helped manage donor-supported research, budgets and reporting obligations. I conceived and led the 100 Hotspots initiative across ten states.</p></article>
-          <article class="programme-item"><span class="index">02 / INSTITUTIONS</span><h3>Government relations and partnerships</h3><p>Worked with elected representatives, senior officials, research partners, development funders, universities and industry. These assignments have involved institutional coordination, consultations and policy engagement.</p></article>
+          <article class="programme-item"><span class="index">01 / RESOURCES</span><h3>Funding and programme design</h3><p>Developed funding proposals and results frameworks, and managed donor-supported research, budgets and reporting. I conceived and led the $130,000 100 Hotspots programme across ten states, working with civil society partners and a field volunteer network.</p></article>
+          <article class="programme-item"><span class="index">02 / INSTITUTIONS</span><h3>Government relations and partnerships</h3><p>Worked with elected representatives, senior officials, development funders, researchers, universities and industry. In Uttarakhand, I coordinated departmental consultations and contributed to more than 25 departmental roadmaps; at UNDP, I supported partnerships with NITI Aayog, OPHI, ICRIER and the Gates Foundation.</p></article>
           <article class="programme-item"><span class="index">03 / PEOPLE</span><h3>Teams and mentoring</h3><p>Coordinated analysts, consultants and field partners, including during my period as Officer-in-Charge of UNDP India's Policy Unit. I also enjoy guiding younger colleagues in research, writing and professional judgement.</p></article>
         </div>
         <p class="programme-note">I am interested in the full policy process: how problems are defined, what evidence is available, who decides, and what institutions can realistically deliver.</p>
@@ -398,6 +406,7 @@
           <article class="featured-card"><div class="project-kicker"><span>Employment strategy</span><span>2023</span></div><h3>Uttarakhand Employment Generation Strategy</h3><p>Co-authored a state employment strategy based on labour-market analysis, sectoral opportunities, departmental consultations and a youth aspirations survey.</p><a class="text-link" href="https://drive.google.com/file/d/1k4rBFwgLzkQd5mkAyu0g4djWhdroNilr/view?usp=sharing" target="_blank" rel="noopener">Read strategy sample <span aria-hidden="true">↗</span></a></article>
           <article class="featured-card"><div class="project-kicker"><span>Programme leadership</span><span>2018–2019</span></div><h3>The 100 Hotspots</h3><p>Led citizen-generated monitoring of SDGs across ten Indian states, combining community-led research, multi-partner coordination and national advocacy on development data.</p><a class="text-link" href="https://gcap.global/wp-content/uploads/2019/06/WNTA-The-100-hotSPOTS-r5.pdf" target="_blank" rel="noopener">Explore the report <span aria-hidden="true">↗</span></a></article>
           <article class="featured-card"><div class="project-kicker"><span>Applied research</span><span>2026</span></div><h3>India's Vision 2047 and human development</h3><p>Regression analysis and visualisations examining how Indian states translate economic resources into human development and what their trajectories imply for 2047.</p><a class="text-link" href="project/">Explore interactive research <span aria-hidden="true">↗</span></a></article>
+          <article class="featured-card"><div class="project-kicker"><span>UNESCO / LSE policy capstone</span><span>2026</span></div><h3>AI, education and inequality</h3><p>Developed a comparative policy toolkit for a UNESCO capstone, examining how India, Israel and Rwanda approach AI learning and the institutional choices required to prevent educational inequalities from widening.</p><span class="project-footnote">Policy capstone collaboration · LSE School of Public Policy</span></article>
         </div>
 
         <details class="project-browser" id="projectBrowser">
@@ -442,9 +451,10 @@
         <div class="timeline">
           <div class="timeline-row"><span class="timeline-years">2026 – present</span><div><h3>GIZ India</h3><p>ICT &amp; Digitalisation Adviser · AI innovation partnerships between universities and industry in India, Indonesia and Vietnam.</p></div><span class="timeline-type">Bilateral cooperation</span></div>
           <div class="timeline-row"><span class="timeline-years">2026</span><div><h3>LSE Growth Lab</h3><p>Summer Associate · Research and policy engagement.</p></div><span class="timeline-type">Research</span></div>
+          <div class="timeline-row"><span class="timeline-years">2026</span><div><h3>UNESCO / LSE policy capstone</h3><p>Capstone research collaboration · Comparative policy toolkit on AI in education, inequality and implementation approaches across India, Israel and Rwanda.</p></div><span class="timeline-type">Project collaboration</span></div>
           <div class="timeline-row"><span class="timeline-years">2023 – 2025</span><div><h3>UNDP India</h3><p>Policy Officer, Policy Unit · Officer-in-Charge, February–June 2024.</p></div><span class="timeline-type">United Nations</span></div>
           <div class="timeline-row"><span class="timeline-years">2021 – 2023</span><div><h3>Government of Uttarakhand / UNDP</h3><p>Public Policy Expert · Employment, women-led development, institutional reform and state policy.</p></div><span class="timeline-type">State government</span></div>
-          <div class="timeline-row"><span class="timeline-years">2019 – 2021</span><div><h3>Delhi Legislative Assembly</h3><p>Policy and legislative research · Committee scrutiny, public expenditure, education and social welfare.</p></div><span class="timeline-type">Legislature</span></div>
+          <div class="timeline-row"><span class="timeline-years">2019 – 2021</span><div><h3>Delhi Legislative Assembly</h3><p>Policy and legislative research · Six committee reports, public-account scrutiny, departmental budgets, education and social welfare.</p></div><span class="timeline-type">Legislature</span></div>
           <div class="timeline-row"><span class="timeline-years">2018 – 2019</span><div><h3>Wada Na Todo Abhiyan</h3><p>Citizen-generated SDG monitoring · Led the 100 Hotspots programme.</p></div><span class="timeline-type">Civil society</span></div>
           <div class="timeline-row"><span class="timeline-years">2015 – 2016</span><div><h3>LAMP Fellowship / PRS Legislative Research</h3><p>Legislative Assistant to a Rajya Sabha Member · Parliamentary research and public policy.</p></div><span class="timeline-type">Parliament</span></div>
         </div>
@@ -485,13 +495,17 @@
     const projects = [
       {title:'Employment Generation Strategy, Uttarakhand', year:'2023', organisation:'Government of Uttarakhand / UNDP', category:'Labour markets & employment', categories:['Labour markets & employment','Governance & institutions'], description:'State employment strategy using labour-market diagnostics, sectoral analysis, stakeholder consultations and a youth aspirations survey.', url:'https://drive.google.com/file/d/1k4rBFwgLzkQd5mkAyu0g4djWhdroNilr/view?usp=sharing', link:'View work sample'},
       {title:'National Multidimensional Poverty Index', year:'2023', organisation:'UNDP India / NITI Aayog', category:'Poverty & human development', categories:['Poverty & human development','Gender & inclusion'], description:'Contributed to analysis and technical collaboration supporting the National MPI and its application to India’s development policy.'},
-      {title:'The 100 Hotspots', year:'2018–2019', organisation:'Wada Na Todo Abhiyan', category:'Programmes & partnerships', categories:['Programmes & partnerships','Poverty & human development','Gender & inclusion'], description:'Led multi-state citizen-generated SDG research and partnerships designed to bring marginalised communities into development monitoring.', url:'https://gcap.global/wp-content/uploads/2019/06/WNTA-The-100-hotSPOTS-r5.pdf', link:'Read the report'},
+      {title:'The 100 Hotspots', year:'2018–2019', organisation:'Wada Na Todo Abhiyan', category:'Programmes & partnerships', categories:['Programmes & partnerships','Poverty & human development','Gender & inclusion'], description:'Managed a $130,000 grant and trained field volunteers for citizen-generated SDG research across ten states; findings informed national civil-society advocacy and India’s 2020 VNR.', url:'https://gcap.global/wp-content/uploads/2019/06/WNTA-The-100-hotSPOTS-r5.pdf', link:'Read the report'},
       {title:'Fast Access, Slow Outcomes', year:'2026', organisation:'LSE School of Public Policy', category:'Poverty & human development', categories:['Poverty & human development','Governance & institutions'], description:'Convergence across poverty and human development indicators in Indian states, with implications for Vision 2047.', url:'https://drive.google.com/file/d/1XaHX_iwC_qvX8oWYiagZ2giDUiKXHaiP/view?usp=sharing', link:'Read the paper'},
       {title:'State Policy and Institutional Reform', year:'2021–2023', organisation:'Government of Uttarakhand / UNDP', category:'Governance & institutions', categories:['Governance & institutions','Gender & inclusion'], description:'Contributions to policies and institutional frameworks spanning employment, women, innovation, monitoring and evaluation, and SETU Aayog.'},
+      {title:'Uttarakhand Economic Survey: Labour Markets', year:'2021–2022', organisation:'Government of Uttarakhand', category:'Labour markets & employment', categories:['Labour markets & employment','Gender & inclusion'], description:'Authored survey chapters on employment, the state labour market and declining female labour-force participation.'},
+      {title:'Uttarakhand Women’s Policy', year:'2024', organisation:'Government of Uttarakhand / UNDP', category:'Gender & inclusion', categories:['Gender & inclusion','Governance & institutions'], description:'Member of the drafting committee; prepared analysis of women’s human development, supported consultations and co-authored policy text.'},
+      {title:'Government Scheme and Legal Rationalisation', year:'2021–2023', organisation:'Government of Uttarakhand / UNDP', category:'Governance & institutions', categories:['Governance & institutions','Programmes & partnerships'], description:'Analysed overlapping government schemes and worked with departments, legal researchers and the Assembly Secretariat on rationalising legacy legislation.'},
       {title:'Women in Work and Vision 2047', year:'2026', organisation:'Economics Observatory', category:'Gender & inclusion', categories:['Gender & inclusion','Labour markets & employment'], description:'Public analysis of the economic and institutional constraints to women’s employment and its significance for India’s development trajectory.', url:'https://www.economicsobservatory.com/vision-2047-needs-indias-women-to-be-in-work-so-why-arent-they',link:'Read article'},
       {title:'AI Academia–Industry Innovation Partnerships', year:'2026–present', organisation:'GIZ India', category:'AI & innovation', categories:['AI & innovation','Programmes & partnerships'], description:'University–industry innovation partnerships connecting academic teams and firms across India, Indonesia and Vietnam.'},
+      {title:'AI, Education and Inequality — UNESCO Capstone', year:'2026', organisation:'LSE School of Public Policy / UNESCO capstone', category:'AI & innovation', categories:['AI & innovation','Gender & inclusion','Governance & institutions'], description:'Comparative policy toolkit examining AI and education inequalities across India, Israel and Rwanda, including implementation and institutional coordination.'},
       {title:'India’s Human Development and Vision 2047', year:'2026', organisation:'LSE / Personal research', category:'Poverty & human development', categories:['Poverty & human development','Labour markets & employment'], description:'State-level human development analysis and interactive research on the relationship between growth and wellbeing.', url:'project/', link:'Open research project'},
-      {title:'Policy and Legislative Scrutiny', year:'2019–2021', organisation:'Delhi Legislative Assembly', category:'Governance & institutions', categories:['Governance & institutions','Gender & inclusion'], description:'Research for legislative committees and assembly debates on public spending, education, health and social protection.'},
+      {title:'Policy and Legislative Scrutiny', year:'2019–2021', organisation:'Delhi Legislative Assembly', category:'Governance & institutions', categories:['Governance & institutions','Gender & inclusion'], description:'Prepared briefs, committee papers and six committee reports, supporting scrutiny of departmental budgets, social welfare, health and education.'},
       {title:'Programme Partnerships and Policy Unit Coordination', year:'2023–2025', organisation:'UNDP India', category:'Programmes & partnerships', categories:['Programmes & partnerships','Governance & institutions'], description:'Coordinated policy-unit plans, programme budgets, analysts, consultants and government–research partnerships, including a period as Officer-in-Charge.'}
     ];
 
