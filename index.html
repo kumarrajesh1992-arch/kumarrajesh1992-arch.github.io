@@ -269,6 +269,52 @@
       .footer-inner { align-items: flex-start; flex-wrap: wrap; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *:before, *:after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+  
+    /* Presentations: an editorial photo gallery that gracefully handles photos added later. */
+    .speaking-section { background: var(--sand); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+    .presentation-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:19px; }
+    .presentation-card { background:var(--linen); border:1px solid var(--line); display:flex; flex-direction:column; min-width:0; }
+    .presentation-card.presentation-featured { grid-column:1/-1; display:grid; grid-template-columns:1.08fr 1fr; }
+    .presentation-photo { margin:0; position:relative; aspect-ratio:1.7 / 1; min-height:240px; overflow:hidden; background:#e8e3d9; }
+    .presentation-featured .presentation-photo { aspect-ratio:auto; height:100%; min-height:410px; }
+    .presentation-photo-fallback { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:space-between; padding:clamp(23px,3.2vw,42px); background:linear-gradient(140deg,rgba(255,255,255,.33),rgba(255,255,255,0) 54%),repeating-linear-gradient(90deg, transparent 0,transparent 99px,rgba(23,23,23,.035) 100px),#e9e4db; }
+    .presentation-visual-label,.presentation-visual-index { color:var(--ink); font:700 10px/1.55 var(--sans); text-transform:uppercase; letter-spacing:.14em; }
+    .presentation-visual-title { color:var(--ink); font:400 clamp(28px,3.5vw,54px)/.98 var(--serif); letter-spacing:-.045em; }
+    .presentation-visual-index { align-self:flex-end; }
+    .presentation-gallery { position:absolute; inset:0; }
+    .presentation-gallery[hidden], .presentation-gallery-controls[hidden], .presentation-photo-fallback[hidden] { display:none !important; }
+    .presentation-photo-link { display:block; height:100%; width:100%; }
+    .presentation-photo-link img { display:block; width:100%; height:100%; object-fit:cover; object-position:center; }
+    .presentation-gallery-controls { display:flex; align-items:center; gap:8px; position:absolute; bottom:13px; right:13px; padding:5px; background:rgba(248,247,243,.96); border:1px solid var(--line); color:var(--ink); }
+    .presentation-gallery-controls button { border:0; padding:6px 10px; background:transparent; font-size:16px; line-height:1; color:var(--ink); }
+    .presentation-gallery-controls button:hover { background:var(--sand); }
+    .presentation-count { font-size:11px; color:var(--ink); font-variant-numeric:tabular-nums; min-width:35px; text-align:center; }
+    .presentation-details { padding:clamp(25px,3.4vw,45px); display:flex; flex-direction:column; flex:1; }
+    .presentation-category { color:var(--ink); text-transform:uppercase; font:700 10px/1.55 var(--sans); letter-spacing:.11em; margin:0 0 20px; }
+    .presentation-category span { padding:0 4px; }
+    .presentation-details h3 { margin:0 0 19px; color:var(--ink); font:400 clamp(29px,3vw,41px)/1.09 var(--serif); letter-spacing:-.035em; }
+    .presentation-details>p:not(.presentation-category) { font-size:13px; line-height:1.85; color:var(--ink); margin:0 0 24px; }
+    .presentation-setting { border-top:1px solid var(--line); padding-top:17px; margin-top:auto; font-size:11px; font-weight:600; color:var(--ink); }
+    @media (max-width:900px) {
+      .presentation-featured.presentation-card { display:flex; flex-direction:column; }
+      .presentation-featured .presentation-photo { height:auto; min-height:250px; aspect-ratio:1.7/1; }
+    }
+    @media (max-width:650px) {
+      .presentation-grid { grid-template-columns:1fr; }
+      .presentation-card.presentation-featured { grid-column:auto; }
+      .presentation-photo { min-height:220px; }
+      .presentation-details { padding:27px; }
+      .presentation-details h3 { font-size:32px; }
+      .presentation-visual-title { font-size:43px; }
+    }
+
+
+    /* Portrait: deliberately placed in About, not over the policy-led hero */
+    .about-portrait { max-width: 355px; margin: 38px 0 0; }
+    .about-portrait img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+    .about-portrait figcaption { margin-top: 10px; font-size: 11px; line-height: 1.5; color: var(--ink); letter-spacing: .025em; }
+    @media (max-width: 780px) { .about-portrait { margin-top: 25px; max-width: 340px; } }
+
   </style>
 </head>
 <body>
@@ -282,7 +328,7 @@
         <a href="#about">About</a>
         <a href="#focus">Focus</a>
         <a href="#work">Work</a>
-        <a href="#writing">Writing</a>
+        <a href="#speaking">Speaking</a><a href="#writing">Writing</a>
         <a href="#experience">Experience</a>
         <a href="#contact">Contact</a>
         <a class="cv-link" href="cv/Kumar_Rajesh_CV.pdf" target="_blank" rel="noopener">CV ↗</a>
@@ -292,7 +338,7 @@
       </button>
     </div>
     <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" hidden>
-      <a href="#about">About</a><a href="#focus">Focus</a><a href="#work">Work</a><a href="#writing">Writing</a><a href="#experience">Experience</a><a href="#contact">Contact</a><a href="cv/Kumar_Rajesh_CV.pdf" target="_blank" rel="noopener">View CV ↗</a>
+      <a href="#about">About</a><a href="#focus">Focus</a><a href="#work">Work</a><a href="#speaking">Speaking</a><a href="#writing">Writing</a><a href="#experience">Experience</a><a href="#contact">Contact</a><a href="cv/Kumar_Rajesh_CV.pdf" target="_blank" rel="noopener">View CV ↗</a>
     </nav>
   </header>
 
@@ -331,7 +377,14 @@
 
     <section class="section" id="about" aria-labelledby="aboutTitle">
       <div class="wrap about-grid">
-        <div><p class="eyebrow">01 / About</p><h2 id="aboutTitle">A decade <em>in public policy.</em></h2></div>
+        <div class="about-heading-and-photo">
+          <p class="eyebrow">01 / About</p>
+          <h2 id="aboutTitle">A decade <em>in public policy.</em></h2>
+          <figure class="about-portrait">
+            <img src="profile-kumar-rajesh.jpg" alt="Kumar Rajesh on graduation day, standing in front of a world map and pointing towards Bihar, India" width="1050" height="1232" loading="lazy" decoding="async">
+            <figcaption>Graduation day, London · 2026</figcaption>
+          </figure>
+        </div>
         <div class="about-prose">
           <p>My journey in public policy began with the LAMP Fellowship in 2015. Since then, I have worked with almost every major type of institution involved in shaping India's public decisions: legislatures, central and state governments, the UN system, bilateral development agencies, civil society, research institutions, universities and private-sector partners.</p>
           <p>My work has ranged from parliamentary and legislative research to policy advice within government, national poverty assessments, employment strategy, programme management and international development cooperation. At UNDP and GIZ, I have worked across evidence, partnerships and institutional programmes. I have also contributed to an LSE policy capstone for UNESCO on inequalities in AI-enabled education, drawing comparisons across India, Israel and Rwanda.</p>
@@ -432,9 +485,81 @@
       </div>
     </section>
 
-    <section class="section writing-section" id="writing" aria-labelledby="writingTitle">
+    
+<section class="section speaking-section" id="speaking" aria-labelledby="speakingTitle">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">05 / Presentations &amp; public engagements</p>
+        <h2 id="speakingTitle">Presentations <em>&amp; speaking.</em></h2>
+      </div>
+      <p>Selected occasions when I have presented policy work to government decision-makers, briefed colleagues, or spoken in public forums.</p>
+    </div>
+    <div class="presentation-grid">
+      <article class="presentation-card presentation-featured">
+        <figure class="presentation-photo" data-presentation-photos="images/presentations/uttarakhand-employment.jpg|images/presentations/uttarakhand-employment-2.jpg|images/presentations/uttarakhand-employment-3.jpg">
+          <div class="presentation-photo-fallback">
+            <span class="presentation-visual-label">Government briefing / Uttarakhand</span>
+            <span class="presentation-visual-title">Employment<br>Generation<br>Strategy</span>
+            <span class="presentation-visual-index">01 / 03</span>
+          </div>
+          <div class="presentation-gallery" hidden>
+            <a class="presentation-photo-link" href="#" target="_blank" rel="noopener" aria-label="View full-size photograph of employment strategy briefing"><img alt="Photograph from the Uttarakhand Employment Generation Strategy briefing" loading="lazy"></a>
+            <div class="presentation-gallery-controls" hidden><button class="presentation-prev" type="button" aria-label="Previous employment strategy photo">←</button><span class="presentation-count" aria-live="polite"></span><button class="presentation-next" type="button" aria-label="Next employment strategy photo">→</button></div>
+          </div>
+        </figure>
+        <div class="presentation-details">
+          <p class="presentation-category">Government of Uttarakhand <span>·</span> 2023</p>
+          <h3>Presenting the Employment Generation Strategy</h3>
+          <p>Presented Uttarakhand’s Employment Generation Strategy to the Chief Secretary and senior officials. The strategy brought together labour-market diagnostics, an assessment of employment programmes, a youth aspirations survey and consultations with government departments.</p>
+          <span class="presentation-setting">Policy presentation · Senior government leadership</span>
+        </div>
+      </article>
+      <article class="presentation-card">
+        <figure class="presentation-photo" data-presentation-photos="images/presentations/hdr-staff.jpg|images/presentations/hdr-staff-2.jpg|images/presentations/hdr-staff-3.jpg">
+          <div class="presentation-photo-fallback">
+            <span class="presentation-visual-label">Research briefing / UNDP India</span>
+            <span class="presentation-visual-title">Human<br>Development<br>Report</span>
+            <span class="presentation-visual-index">02 / 03</span>
+          </div>
+          <div class="presentation-gallery" hidden>
+            <a class="presentation-photo-link" href="#" target="_blank" rel="noopener" aria-label="View full-size photograph of the HDR staff presentation"><img alt="Photograph from an internal UNDP India Human Development Report briefing" loading="lazy"></a>
+            <div class="presentation-gallery-controls" hidden><button class="presentation-prev" type="button" aria-label="Previous HDR briefing photo">←</button><span class="presentation-count" aria-live="polite"></span><button class="presentation-next" type="button" aria-label="Next HDR briefing photo">→</button></div>
+          </div>
+        </figure>
+        <div class="presentation-details">
+          <p class="presentation-category">UNDP India <span>·</span> Staff presentation</p>
+          <h3>Briefing colleagues on the Human Development Report</h3>
+          <p>Presented the Human Development Report to UNDP India staff, communicating its findings and their relevance to development policy and programming.</p>
+          <span class="presentation-setting">Research communication · Internal knowledge sharing</span>
+        </div>
+      </article>
+      <article class="presentation-card">
+        <figure class="presentation-photo" data-presentation-photos="images/presentations/delhi-youth-parliament.jpg|images/presentations/delhi-youth-parliament-2.jpg|images/presentations/delhi-youth-parliament-3.jpg">
+          <div class="presentation-photo-fallback">
+            <span class="presentation-visual-label">Public forum / Delhi</span>
+            <span class="presentation-visual-title">Delhi Youth<br>Parliament</span>
+            <span class="presentation-visual-index">03 / 03</span>
+          </div>
+          <div class="presentation-gallery" hidden>
+            <a class="presentation-photo-link" href="#" target="_blank" rel="noopener" aria-label="View full-size photograph from Delhi Youth Parliament"><img alt="Photograph from a speaking engagement at Delhi Youth Parliament" loading="lazy"></a>
+            <div class="presentation-gallery-controls" hidden><button class="presentation-prev" type="button" aria-label="Previous Delhi Youth Parliament photo">←</button><span class="presentation-count" aria-live="polite"></span><button class="presentation-next" type="button" aria-label="Next Delhi Youth Parliament photo">→</button></div>
+          </div>
+        </figure>
+        <div class="presentation-details">
+          <p class="presentation-category">Delhi Youth Parliament <span>·</span> Public forum</p>
+          <h3>Speaking at Delhi Youth Parliament</h3>
+          <p>Participated as a speaker at the Delhi Youth Parliament, as part of my wider engagement with public policy and legislative institutions.</p>
+          <span class="presentation-setting">Public speaking · Civic engagement</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section writing-section" id="writing" aria-labelledby="writingTitle">
       <div class="wrap">
-        <div class="section-head"><div><p class="eyebrow">05 / Published writing</p><h2 id="writingTitle">Writing <em>on policy.</em></h2></div><p>I write regularly about development measurement, work, inequality and the institutional choices that shape India's future.</p></div>
+        <div class="section-head"><div><p class="eyebrow">06 / Published writing</p><h2 id="writingTitle">Writing <em>on policy.</em></h2></div><p>I write regularly about development measurement, work, inequality and the institutional choices that shape India's future.</p></div>
         <div class="writing-list">
           <a class="writing-row" href="https://frontline.thehindu.com/economy/india-poverty-rate-world-bank-estimates-2023-24/article71760660.ece" target="_blank" rel="noopener"><span class="writing-no">01</span><span class="writing-body"><span class="writing-source">Frontline · November 2026</span><span class="writing-title">Understanding What Poverty Means</span><span class="writing-description">How the measurement of poverty shapes the way governments define problems and organise public action.</span></span><span class="writing-arrow" aria-hidden="true">↗</span></a>
           <a class="writing-row" href="https://blogs.lse.ac.uk/southasia/2026/10/26/indias-vision-2047-more-strategy-less-documents/" target="_blank" rel="noopener"><span class="writing-no">02</span><span class="writing-body"><span class="writing-source">LSE South Asia Centre · October 2026</span><span class="writing-title">India's Vision 2047: More Strategy, Less Documents</span><span class="writing-description">Why long-term ambition requires capable institutions, fiscal choices and coordination.</span></span><span class="writing-arrow" aria-hidden="true">↗</span></a>
@@ -447,7 +572,7 @@
 
     <section class="section" id="experience" aria-labelledby="experienceTitle">
       <div class="wrap">
-        <div class="section-head"><div><p class="eyebrow">06 / Experience</p><h2 id="experienceTitle">Where I've <em>worked.</em></h2></div><p>A career across elected institutions, government, the UN system, bilateral cooperation, research and civil society.</p></div>
+        <div class="section-head"><div><p class="eyebrow">07 / Experience</p><h2 id="experienceTitle">Where I've <em>worked.</em></h2></div><p>A career across elected institutions, government, the UN system, bilateral cooperation, research and civil society.</p></div>
         <div class="timeline">
           <div class="timeline-row"><span class="timeline-years">2026 – present</span><div><h3>GIZ India</h3><p>ICT &amp; Digitalisation Adviser · AI innovation partnerships between universities and industry in India, Indonesia and Vietnam.</p></div><span class="timeline-type">Bilateral cooperation</span></div>
           <div class="timeline-row"><span class="timeline-years">2026</span><div><h3>LSE Growth Lab</h3><p>Summer Associate · Research and policy engagement.</p></div><span class="timeline-type">Research</span></div>
@@ -471,7 +596,7 @@
 
     <section class="section contact-section" id="contact" aria-labelledby="contactTitle">
       <div class="wrap contact-grid">
-        <div><p class="eyebrow">07 / Contact</p><h2 id="contactTitle">Get <em>in touch.</em></h2><p>I welcome conversations about policy research, employment and inequality, government advisory, programme leadership, institutional partnerships, resource mobilisation, writing and mentoring.</p><a class="primary-link" href="mailto:kumarrajesh1992@gmail.com?subject=Policy%20collaboration">Email me <span aria-hidden="true">↗</span></a></div>
+        <div><p class="eyebrow">08 / Contact</p><h2 id="contactTitle">Get <em>in touch.</em></h2><p>I welcome conversations about policy research, employment and inequality, government advisory, programme leadership, institutional partnerships, resource mobilisation, writing and mentoring.</p><a class="primary-link" href="mailto:kumarrajesh1992@gmail.com?subject=Policy%20collaboration">Email me <span aria-hidden="true">↗</span></a></div>
         <div class="contact-links"><small>ELSEWHERE</small><a href="https://www.linkedin.com/in/kumarrajesh1992" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/kumarrajesh1992-arch" target="_blank" rel="noopener">GitHub ↗</a><a href="cv/Kumar_Rajesh_CV.pdf" target="_blank" rel="noopener">Curriculum vitae ↗</a><a href="mailto:kumarrajesh1992@gmail.com">kumarrajesh1992@gmail.com ↗</a></div>
       </div>
     </section>
@@ -562,6 +687,44 @@
       details.scrollIntoView({behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});
     }));
     renderProjects();
+  
+    // Optional presentation photographs: the editorial placeholders remain until
+    // matching image files are uploaded to images/presentations/ in the repository.
+    document.querySelectorAll('[data-presentation-photos]').forEach(figure => {
+      const candidates = figure.dataset.presentationPhotos.split('|').map(s => s.trim()).filter(Boolean);
+      const gallery = figure.querySelector('.presentation-gallery');
+      const fallback = figure.querySelector('.presentation-photo-fallback');
+      const image = gallery.querySelector('img');
+      const link = gallery.querySelector('a');
+      const controls = gallery.querySelector('.presentation-gallery-controls');
+      const counter = gallery.querySelector('.presentation-count');
+      const loadOne = src => new Promise(resolve => {
+        const test = new Image();
+        test.onload = () => resolve(src);
+        test.onerror = () => resolve(null);
+        test.src = src;
+      });
+      Promise.all(candidates.map(loadOne)).then(results => {
+        const photos = results.filter(Boolean);
+        if (!photos.length) return;
+        let index = 0;
+        const show = () => {
+          const src = photos[index];
+          image.src = src;
+          link.href = src;
+          counter.textContent = `${index + 1} / ${photos.length}`;
+        };
+        fallback.hidden = true;
+        gallery.hidden = false;
+        if (photos.length > 1) {
+          controls.hidden = false;
+          controls.querySelector('.presentation-prev').addEventListener('click', () => { index = (index - 1 + photos.length) % photos.length; show(); });
+          controls.querySelector('.presentation-next').addEventListener('click', () => { index = (index + 1) % photos.length; show(); });
+        }
+        show();
+      });
+    });
+
   </script>
 </body>
 </html>
