@@ -58,12 +58,15 @@
 
     /* Editorial hero */
     .hero { border-bottom: 1px solid var(--line); background: radial-gradient(circle at 87% 32%, rgba(232,221,205,.27), transparent 33%); }
-    .hero-grid { display: block; padding-block: clamp(56px, 7vw, 88px) clamp(52px, 6.5vw, 80px); }
-    .hero-main { max-width: 1120px; }
+    .hero-grid { display: block; padding-block: clamp(55px, 6vw, 78px) clamp(49px, 5.4vw, 68px); }
+    /* Centre the whole content block, never centre-align its text. */
+    .hero-main { max-width: 1100px; margin-inline: auto; text-align: left; }
     .eyebrow { margin: 0 0 26px; color: var(--ink); text-transform: uppercase; font-size: 10px; font-weight: 700; letter-spacing: .18em; line-height: 1.5; }
     .eyebrow .bar { display: inline-block; width: 20px; height: 1px; vertical-align: middle; background: var(--bronze); margin: 0 13px 3px 0; }
     .hero .eyebrow { font-size: 13px; letter-spacing: .11em; font-weight: 700; max-width: 650px; line-height: 1.85; }
-    .hero h1 { margin: 0 0 13px; font: 400 clamp(59px, 6.7vw, 91px)/.98 var(--serif); letter-spacing: -.057em; }
+    .hero h1 { margin: 0 0 17px; font: 400 clamp(59px, 6.7vw, 91px)/.98 var(--serif); letter-spacing: -.057em; }
+    .hero-disciplines { margin: 0 0 29px; color: var(--ink); text-transform: uppercase; font: 600 12px/1.8 var(--sans); letter-spacing: .11em; }
+    .hero-disciplines .sep { margin-inline: .7em; font-weight: 400; }
     .hero h1 .surname { color: var(--ink); }
     .hero h1 .dot { color: var(--ink); }
     .hero-positioning { max-width: 900px; font: 400 clamp(28px, 3.2vw, 43px)/1.14 var(--serif); letter-spacing: -.035em; margin: 23px 0 23px; }
@@ -77,7 +80,7 @@
     .secondary-link:hover { color: var(--ink); }
     .hero-footnote { margin: 22px 0 0; color: var(--ink); font-size: 11px; letter-spacing: .025em; }
     .metric-band { border-bottom: 1px solid var(--line); background: #f5f2ec; }
-    .metric-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .metric-grid { display: grid; max-width: 1100px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .metric { padding: 26px 20px 25px; border-right: 1px solid #e2ddd4; }
     .metric:first-child { padding-left: 0; }
     .metric:last-child { border-right: 0; }
@@ -220,7 +223,7 @@
       .mobile-nav a { padding: 12px 0; font-size: 13px; border-bottom: 1px solid var(--line); }
       .hero-grid { padding-block: 65px 68px; }
       .hero h1 { font-size: clamp(56px, 11vw, 78px); }
-      .hero-positioning { margin-top: 27px; }
+      .hero-disciplines { margin-bottom: 25px; }
       .metric-grid { grid-template-columns: repeat(2,1fr); }
       .metric:nth-child(2) { border-right: 0; }
       .metric:nth-child(-n+2) { border-bottom: 1px solid #e2ddd4; }
@@ -240,7 +243,7 @@
     @media (max-width: 560px) {
       .hero h1 { font-size: clamp(51px, 13.1vw, 71px); }
       .hero-intro, .hero-approach, .about-prose { font-size: 14px; }
-      .hero-positioning { font-size: 30px; }
+      .hero-disciplines { font-size: 10px; letter-spacing: .07em; line-height: 1.7; }
       .eyebrow { font-size: 10px; letter-spacing: .10em; }
       .hero .eyebrow { font-size: 11px; letter-spacing: .055em; line-height: 1.65; }
       .metric strong { font-size: 23px; }
@@ -339,25 +342,23 @@
     <section class="hero" aria-labelledby="heroTitle">
       <div class="wrap hero-grid">
         <div class="hero-main">
-          <p class="eyebrow"><span class="bar" aria-hidden="true"></span>Development economics <span aria-hidden="true">/</span> Political economy <span aria-hidden="true">/</span> Public management</p>
           <h1 id="heroTitle">Kumar <span class="surname">Rajesh</span><span class="dot">.</span></h1>
-          <p class="hero-positioning">Policy research, government advisory<br>and <em>programme management.</em></p>
+          <p class="hero-disciplines">(Development economics<span class="sep" aria-hidden="true">·</span>Political economy<span class="sep" aria-hidden="true">·</span>Public management)</p>
           <p class="hero-intro">I work on India's development challenges, particularly poverty, human development, labour markets and employment, gender and social inclusion. My interests extend to how development is defined, measured and assessed, and whose experiences are reflected in the evidence used to inform public policy.</p>
           <p class="hero-approach">My work spans policy research and formulation, government advisory, legislative oversight and accountability, and development programme management. Across these roles, I have worked on defining and measuring development outcomes, examining how political and administrative institutions make decisions and are held accountable, and designing, financing and managing policies and programmes. The political economy of development and state capacity are central to this work.</p>
           <div class="hero-actions">
             <a href="#work" class="primary-link">Explore my work <span aria-hidden="true">↗</span></a>
             <a href="#writing" class="secondary-link">Read my writing <span aria-hidden="true">↗</span></a>
           </div>
-          <p class="hero-footnote">Based in New Delhi, India · Working across research, government and development cooperation</p>
         </div>
       </div>
     </section>
 
     <div class="metric-band" aria-label="Career highlights">
       <div class="wrap metric-grid">
-        <div class="metric"><strong>10+ years</strong><span>Across legislatures, government, the UN, bilateral cooperation and civil society</span></div>
-        <div class="metric"><strong>Development policy</strong><span>Poverty · Human development · Labour markets · Gender · SDGs</span></div>
-        <div class="metric"><strong>State capacity</strong><span>Legislative oversight · Public accountability · Institutional reform</span></div>
+        <div class="metric"><strong>10+ years</strong><span>Experience across legislatures, government, the UN, bilateral cooperation and civil society</span></div>
+        <div class="metric"><strong>Policy research</strong><span>Poverty · Human development · Labour markets · Gender · SDGs</span></div>
+        <div class="metric"><strong>State capacity</strong><span>Legislative oversight · Institutional reform · Vision 2047</span></div>
         <div class="metric"><strong>Programme management</strong><span>Partnerships · Resource mobilisation · Programme delivery</span></div>
       </div>
     </div>
