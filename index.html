@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#F8F7F3">
-  <meta name="description" content="Kumar Rajesh works across development economics, labour markets, poverty, gender, government advisory, programme leadership and public institutions in India.">
+  <meta name="description" content="Kumar Rajesh works across public policy, political economy, legislative analysis, state capacity, development economics, government advisory and programme management in India.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Kumar Rajesh | Public Policy, Development Economics & Programme Leadership">
-  <meta property="og:description" content="Policy research, government advisory, programme leadership and writing on India's development challenges.">
+  <meta property="og:title" content="Kumar Rajesh | Public Policy, Political Economy & Programme Management">
+  <meta property="og:description" content="Policy research, government advisory and programme management, informed by political economy and state capacity.">
   <meta property="og:url" content="https://kumarrajesh1992-arch.github.io/">
-  <title>Kumar Rajesh | Public Policy, Development Economics & Programme Leadership</title>
+  <title>Kumar Rajesh | Public Policy, Political Economy & Programme Management</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
@@ -58,29 +58,24 @@
 
     /* Editorial hero */
     .hero { border-bottom: 1px solid var(--line); background: radial-gradient(circle at 87% 32%, rgba(232,221,205,.27), transparent 33%); }
-    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(270px, .65fr); gap: clamp(32px, 5vw, 94px); align-items: center; padding-block: clamp(85px, 11vw, 146px) clamp(78px, 9vw, 125px); }
+    .hero-grid { display: block; padding-block: clamp(56px, 7vw, 88px) clamp(52px, 6.5vw, 80px); }
+    .hero-main { max-width: 1000px; }
     .eyebrow { margin: 0 0 26px; color: var(--ink); text-transform: uppercase; font-size: 10px; font-weight: 700; letter-spacing: .18em; line-height: 1.5; }
     .eyebrow .bar { display: inline-block; width: 20px; height: 1px; vertical-align: middle; background: var(--bronze); margin: 0 13px 3px 0; }
     .hero .eyebrow { font-size: 13px; letter-spacing: .11em; font-weight: 700; max-width: 650px; line-height: 1.85; }
-    .hero h1 { margin: 0 0 15px; font: 400 clamp(64px, 7.15vw, 100px)/.95 var(--serif); letter-spacing: -.063em; }
+    .hero h1 { margin: 0 0 13px; font: 400 clamp(59px, 6.7vw, 91px)/.98 var(--serif); letter-spacing: -.057em; }
     .hero h1 .surname { color: var(--ink); }
     .hero h1 .dot { color: var(--ink); }
-    .hero-positioning { max-width: 750px; font: 400 clamp(28px, 3.2vw, 43px)/1.14 var(--serif); letter-spacing: -.035em; margin: 32px 0 20px; }
+    .hero-positioning { max-width: 900px; font: 400 clamp(28px, 3.2vw, 43px)/1.14 var(--serif); letter-spacing: -.035em; margin: 23px 0 23px; }
     .hero-positioning em { font-weight: 400; color: var(--ink); }
-    .hero-intro { max-width: 660px; font-size: 15px; line-height: 1.85; color: var(--ink); margin: 0 0 30px; }
+    .hero-intro { max-width: 980px; font-size: 15px; line-height: 1.83; color: var(--ink); margin: 0 0 15px; }
+    .hero-approach { max-width: 980px; margin: 0 0 29px; font-size: 15px; line-height: 1.83; color: var(--ink); }
     .hero-actions { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
     .primary-link { display: inline-flex; align-items: center; gap: 24px; padding: 12px 18px; background: #e6ddcf; border: 1px solid #bbb1a2; color: var(--ink); font-weight: 600; font-size: 12px; transition: background .2s, transform .2s; }
     .primary-link:hover { background: #d9cebe; transform: translateY(-2px); }
     .secondary-link { display: inline-flex; align-items: center; gap: 14px; font-size: 12px; font-weight: 600; border-bottom: 1px solid var(--bronze); padding-bottom: 5px; }
     .secondary-link:hover { color: var(--ink); }
-    .hero-footnote { margin: 32px 0 0; color: var(--ink); font-size: 11px; letter-spacing: .025em; }
-    .aside-note { padding: 26px 27px 25px; background: var(--sand); border: 1px solid #e4ded4; position: relative; }
-    .aside-note:before { content: ''; position: absolute; height: 3px; width: 72px; background: var(--bronze); top: -1px; left: 27px; }
-    .aside-top { display: flex; justify-content: space-between; margin-bottom: 42px; color: var(--ink); font-size: 10px; letter-spacing: .17em; font-weight: 700; }
-    .aside-note blockquote { margin: 0; font: 400 clamp(24px, 2.2vw, 33px)/1.2 var(--serif); letter-spacing: -.025em; }
-    .aside-rule { height: 1px; background: #d7cfc3; margin: 35px 0 23px; }
-    .aside-label { font-size: 10px; font-weight: 700; color: var(--ink); letter-spacing: .15em; margin: 0 0 10px; text-transform: uppercase; }
-    .aside-meta { font-size: 12px; line-height: 1.8; margin: 0; color: var(--ink); }
+    .hero-footnote { margin: 22px 0 0; color: var(--ink); font-size: 11px; letter-spacing: .025em; }
     .metric-band { border-bottom: 1px solid var(--line); background: #f5f2ec; }
     .metric-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
     .metric { padding: 26px 20px 25px; border-right: 1px solid #e2ddd4; }
@@ -212,8 +207,8 @@
     @media (max-width: 1000px) {
       .site-nav { gap: 17px; }
       .site-nav a { font-size: 11px; }
-      .hero-grid { grid-template-columns: minmax(0,1.3fr) minmax(240px,.7fr); gap: 32px; }
-      .hero h1 { font-size: clamp(64px, 7.3vw, 92px); }
+      .hero-grid { padding-block: 70px; }
+      .hero h1 { font-size: clamp(61px, 7vw, 88px); }
       .timeline-row { grid-template-columns: 138px 1fr 135px; }
     }
     @media (max-width: 780px) {
@@ -223,11 +218,9 @@
       .menu-button { display: inline-flex; }
       .mobile-nav:not([hidden]) { display: flex; flex-direction: column; background: var(--linen); border-top: 1px solid var(--line); padding: 8px 20px 20px; }
       .mobile-nav a { padding: 12px 0; font-size: 13px; border-bottom: 1px solid var(--line); }
-      .hero-grid { grid-template-columns: 1fr; padding-block: 74px 80px; }
-      .hero h1 { font-size: clamp(62px, 11.6vw, 87px); }
+      .hero-grid { padding-block: 65px 68px; }
+      .hero h1 { font-size: clamp(56px, 11vw, 78px); }
       .hero-positioning { margin-top: 27px; }
-      .aside-note { max-width: 620px; }
-      .aside-top { margin-bottom: 21px; }
       .metric-grid { grid-template-columns: repeat(2,1fr); }
       .metric:nth-child(2) { border-right: 0; }
       .metric:nth-child(-n+2) { border-bottom: 1px solid #e2ddd4; }
@@ -245,8 +238,8 @@
       .contact-links { border-left: none; padding: 0; }
     }
     @media (max-width: 560px) {
-      .hero h1 { font-size: clamp(57px, 14.3vw, 75px); }
-      .hero-intro, .about-prose { font-size: 14px; }
+      .hero h1 { font-size: clamp(51px, 13.1vw, 71px); }
+      .hero-intro, .hero-approach, .about-prose { font-size: 14px; }
       .hero-positioning { font-size: 30px; }
       .eyebrow { font-size: 10px; letter-spacing: .10em; }
       .hero .eyebrow { font-size: 11px; letter-spacing: .055em; line-height: 1.65; }
@@ -345,24 +338,18 @@
   <main id="main">
     <section class="hero" aria-labelledby="heroTitle">
       <div class="wrap hero-grid">
-        <div>
-          <p class="eyebrow"><span class="bar" aria-hidden="true"></span>Development economics <span aria-hidden="true">/</span> Public policy <span aria-hidden="true">/</span> Programme leadership</p>
+        <div class="hero-main">
+          <p class="eyebrow"><span class="bar" aria-hidden="true"></span>Development economics <span aria-hidden="true">/</span> Political economy <span aria-hidden="true">/</span> Public management</p>
           <h1 id="heroTitle">Kumar <span class="surname">Rajesh</span><span class="dot">.</span></h1>
-          <p class="hero-positioning">Research, government advisory<br>and <em>programme leadership.</em></p>
-          <p class="hero-intro">I work on India's development challenges: labour markets and employment, poverty and inequality, gender and inclusion, and the capacity of public institutions to deliver. My work combines policy analysis with government relations, programme management, partnerships and public writing.</p>
+          <p class="hero-positioning">Policy research, government advisory<br>and <em>programme management.</em></p>
+          <p class="hero-intro">I work on India's development challenges, particularly labour markets and employment, poverty and inequality, gender and social inclusion. My experience spans legislative analysis, public policy formulation, government advisory and development programme management, with a particular interest in the political economy of development and state capacity.</p>
+          <p class="hero-approach">My work brings together three dimensions of public policy: what development should achieve, how political and administrative institutions shape decisions, and how policies and programmes are organised, financed and delivered.</p>
           <div class="hero-actions">
             <a href="#work" class="primary-link">Explore my work <span aria-hidden="true">↗</span></a>
             <a href="#writing" class="secondary-link">Read my writing <span aria-hidden="true">↗</span></a>
           </div>
           <p class="hero-footnote">Based in New Delhi, India · Working across research, government and development cooperation</p>
         </div>
-        <aside class="aside-note" aria-label="Professional profile">
-          <div class="aside-top"><span>PROFILE</span><span>2015 — PRESENT</span></div>
-          <blockquote>Public policy is as much about institutions and decisions as it is about ideas and evidence.</blockquote>
-          <div class="aside-rule"></div>
-          <p class="aside-label">Background</p>
-          <p class="aside-meta">LAMP Fellow, 2015 · UNDP India · Government of Uttarakhand · GIZ<br>London School of Economics, MPP (Distinction) · Chevening Scholar</p>
-        </aside>
       </div>
     </section>
 
